@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {validateCall,validDate} from '../validation.mjs';import {hashPassword,verifyPassword} from '../security.mjs';
+export const sample={date:'2026-12-20T10:00',employee:'Anna',direction:'Wychodzące',phone:'500 123 456',category:'Konserwacja',device:'Kocioł gazowy',purpose:'Obsługa zgłoszenia',contact:'Odebrano',result:'Umówiono wizytę',note:''};
+test('data i spójność pól warunkowych',()=>{assert.equal(validDate('2026-02-30T12:00'),false);assert.equal(validateCall({...sample,reason:'Za wysoka cena'}).reason,'');assert.throws(()=>validateCall({...sample,result:'Odmowa klienta'}));assert.throws(()=>validateCall({...sample,result:'Do ponownego kontaktu'}));assert.throws(()=>validateCall({...sample,contact:'Nie odebrano'}));assert.equal(validateCall({...sample,result:'Polecono kogoś innego'}).result,'Polecono kogoś innego');});
+test('hasło: zapis i weryfikacja',async()=>{const hash=await hashPassword('test-password-123');assert.ok(await verifyPassword('test-password-123',hash));assert.equal(await verifyPassword('inna-wartosc',hash),false);});

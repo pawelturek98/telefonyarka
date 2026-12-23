@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejestr rozmów · Biuro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="brand"><div class="logo" aria-hidden="true">☎</div><div><strong>Rejestr rozmów</strong><span class="muted">Twoje biuro · telefony w jednym miejscu</span></div></div><div><span id="session-name"></span> <button class="secondary" id="refresh" hidden>Odśwież dane</button> <button class="secondary" id="logout" hidden>Wyloguj</button></div></header>
+  <section id="login-panel" class="panel login-panel"><h1>I-MONT · Rejestr rozmów</h1><p>Zaloguj się na swoje konto.</p><form id="login-form"><label for="username">Konto</label><select id="username"><option value="anna">Anna</option><option value="beata">Beata</option><option value="owner">Właściciel</option></select><label for="password">Hasło</label><input id="password" type="password" required autocomplete="current-password" maxlength="128"><button class="primary">Zaloguj</button><p id="login-error" role="alert"></p></form></section>
+  <main id="application" hidden>
+    <div class="intro"><div><h1>Rozmowy pod kontrolą</h1><p class="muted">Zapisuj telefony przychodzące i wychodzące w rejestrze biura.</p></div></div>
+    <p id="connection-status" role="status" class="notice">Łączenie z serwerem…</p>
+    <nav class="view-nav" aria-label="Widoki aplikacji"><button type="button" class="secondary" id="office-view" aria-pressed="true">Rejestr biura</button><button type="button" class="secondary" id="owner-view" aria-pressed="false">Raporty właściciela</button></nav>
+    <div class="layout" id="layout">
+      <form class="panel" id="call-form">
+        <h2>Dodaj rozmowę</h2><p class="muted">Kilka informacji po każdym telefonie.</p>
+        <label for="date">Data i godzina</label><input id="date" type="datetime-local" required>
+        <label for="direction">Kierunek telefonu</label><select id="direction" required>
+          <option value="">Wybierz kierunek</option>
+          <option value="Wychodzące">Wychodzące</option>
+          <option value="Przychodzące">Przychodzące</option>
+        </select>
+        <label for="employee" id="employee-label">Kto wykonał / odebrał telefon</label><select id="employee" required>
+          <option value="">Wybierz pracownika</option>
+          <option value="Anna">Anna</option>
+          <option value="Beata">Beata</option>
+        </select>
+        <label for="phone">Numer telefonu rozmówcy</label><input id="phone" type="tel" required maxlength="40" placeholder="np. 500 000 000">
+        <label for="category">Rodzaj sprawy</label><select id="category" required>
+          <option value="">Wybierz rodzaj sprawy</option>
+          <option value="Konserwacja">Konserwacja</option>
+          <option value="Naprawa">Naprawa</option>
+          <option value="Inne">Inne</option>
+        </select>
+        <label for="device">Rodzaj urządzenia</label><select id="device" required>
+          <option value="">Wybierz urządzenie</option>
+          <option value="Kocioł gazowy">Kocioł gazowy</option>
+          <option value="Pompa ciepła">Pompa ciepła</option>
+          <option value="Klimatyzacja">Klimatyzacja</option>
+          <option value="Terma">Terma</option>
+        </select>
+<label for="purpose">Cel kontaktu</label><select id="purpose" required><option value="">Wybierz</option><option>Obsługa zgłoszenia</option><option>Przypomnienie o konserwacji</option><option>Oddzwonienie</option><option>Pozyskanie klienta</option><option>Potwierdzenie terminu</option><option>Zmiana terminu</option><option>Inne</option></select><label for="contact">Status kontaktu</label><select id="contact" required><option value="">Wybierz</option><option>Odebrano</option><option>Nie odebrano</option><option>Zajęte</option><option>Poczta głosowa</option><option>Błędny numer</option></select><label for="result">Wynik rozmowy</label><select id="result" required><option value="">Wybierz</option><option>Umówiono wizytę</option><option>Odmowa klienta</option><option>Odmowa biura</option><option>Do ponownego kontaktu</option><option>Załatwiono bez wizyty</option><option>Polecono kogoś innego</option><option>Brak kontaktu</option><option>Inne</option></select><div id="refusal-fields" hidden><label for="reason">Powód odmowy</label><select id="reason"><option value="">Wybierz</option><option>Za wysoka cena</option><option>Nieodpowiedni termin</option><option>Wybrano inny serwis</option><option>Serwis już wykonany</option><option>Nie teraz / brak potrzeby</option><option>Brak urządzenia / wymiana</option><option>Poza rejonem</option><option>Nieobsługiwane urządzenie</option><option>Brak możliwości / terminów</option><option>Inny powód</option><option>Brak podanego powodu</option></select></div><div id="callback-fields" hidden><label for="callback">Termin oddzwonienia</label><input id="callback" type="datetime-local"><label for="callbackStatus">Status oddzwonienia</label><select id="callbackStatus"><option value="">Wybierz</option><option>Oczekuje</option><option>Wykonano</option><option>Anulowano</option></select></div>
+        <label for="note">Uwagi <span class="muted">(opcjonalnie)</span></label><textarea id="note" maxlength="2000" placeholder="Czego dotyczyła rozmowa?"></textarea>
+        <button class="primary" type="submit">+ Dodaj do rejestru</button><div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+      <section aria-label="Miesięczny rejestr rozmów">
+        <div id="owner-intro" hidden><h2>Raporty właściciela</h2><p class="owner-note">Dostęp wyłącznie dla właściciela.</p></div>
+        <div class="report-heading"><h1>Raport rozmów</h1><p id="report-month"></p><p>I-MONT · Rejestr rozmów</p></div>
+        <div class="filters"><div id="period-control" hidden><label for="period">Okres raportu</label><select id="period"><option value="month">Miesiąc</option><option value="year">Rok</option><option value="range">Własny zakres</option></select></div><div id="month-control"><label for="month">Miesiąc</label><input id="month" type="month" required></div><div id="year-control" hidden><label for="year">Rok</label><input id="year" type="number" min="1900" max="9999" step="1"></div><div id="range-control" hidden style="display:flex;gap:12px;flex-wrap:wrap"><div><label for="from-date">Od</label><input id="from-date" type="date"></div><div><label for="to-date">Do (włącznie)</label><input id="to-date" type="date"></div></div><button class="secondary" id="print" type="button" hidden>Drukuj / zapisz PDF</button></div>
+        <div class="filters"><div style="flex:1"><label for="phone-search">Szukaj numeru telefonu — wszystkie okresy</label><input id="phone-search" type="search" inputmode="tel" placeholder="Wpisz numer lub jego fragment" style="width:100%" aria-describedby="search-summary"></div><button class="secondary" id="clear-search" type="button" hidden>Wyczyść wyszukiwanie</button></div><p id="search-summary" class="muted" role="status" style="margin-bottom:16px"></p>
+        <p id="period-summary" class="muted" role="status" style="margin-bottom:18px"></p>
+        <div id="owner-statistics" hidden>
+        <div class="report-intro"><h2>Raport według kategorii</h2><p class="muted">Anna i Beata: procent wszystkich połączeń danej pracownicy w wybranym okresie. Całe biuro: liczba połączeń. Wyniki rozmów dotyczą odebranych połączeń. Kategorie opisują te same połączenia i nie sumują się ze sobą do 100%.</p></div><div id="detailed-report" class="report-categories"></div>
+        <div class="stats"><div class="stat"><span>Wszystkie rozmowy</span><b id="total">0</b></div><div class="stat"><span>↙ Przychodzące</span><b id="incoming">0</b></div><div class="stat"><span>↗ Wychodzące</span><b id="outgoing">0</b></div></div>
+        <div class="breakdowns"><div class="panel breakdown"><h3>Według rodzaju sprawy</h3><div id="categories"></div></div><div class="panel breakdown"><h3>Według pracownika</h3><div id="employees"></div></div><div class="panel breakdown"><h3>Według urządzenia</h3><div id="devices"></div></div></div>
+        </div>
+        <div class="panel table-panel"><div class="table-title"><h2>Wykaz rozmów</h2><span class="muted" id="count"></span></div><div class="table-wrap"><table><thead><tr><th>Data / godzina</th><th>Kierunek / pracownik</th><th>Numer telefonu</th><th>Rodzaj sprawy</th><th>Urządzenie</th><th>Kontakt / wynik</th><th>Oddzwonienie</th><th>Cel / uwagi</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+      </section>
+    </div><footer>I-MONT · Rejestr rozmów 1.0 · Dane przechowywane na serwerze Synology</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

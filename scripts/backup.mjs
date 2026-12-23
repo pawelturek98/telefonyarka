@@ -1,0 +1,11 @@
+import {mkdir,chmod} from 'node:fs/promises';
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+process.umask(0o077);
+const dir=process.env.BACKUP_DIR;if(!dir)throw new Error('Brak BACKUP_DIR');
+await mkdir(dir,{recursive:true,mode:0o700});
+const file=path.join(dir,`rejestr-${new Date().toISOString().replaceAll(':','-')}.dump`);
+const url=new URL(process.env.DATABASE_URL);
+const env={...process.env,PGHOST:url.hostname,PGPORT:url.port||'5432',PGDATABASE:decodeURIComponent(url.pathname.slice(1)),PGUSER:decodeURIComponent(url.username),PGPASSWORD:decodeURIComponent(url.password)};
+await new Promise((resolve,reject)=>{const p=spawn(process.env.PG_DUMP||'pg_dump',['--format=custom','--no-owner','--no-acl','--file',file],{env,stdio:['ignore','inherit','inherit']});p.on('error',reject);p.on('exit',code=>code===0?resolve():reject(new Error('Kopia nie została ukończona')));});
+await chmod(file,0o600);console.log('Utworzono kopię: '+file);

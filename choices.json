@@ -1,0 +1,70 @@
+{
+  "direction": [
+    "Wychodzące",
+    "Przychodzące"
+  ],
+  "employee": [
+    "Anna",
+    "Beata"
+  ],
+  "category": [
+    "Konserwacja",
+    "Naprawa",
+    "Inne"
+  ],
+  "device": [
+    "Kocioł gazowy",
+    "Pompa ciepła",
+    "Klimatyzacja",
+    "Terma"
+  ],
+  "purpose": [
+    "Obsługa zgłoszenia",
+    "Przypomnienie o konserwacji",
+    "Oddzwonienie",
+    "Pozyskanie klienta",
+    "Potwierdzenie terminu",
+    "Zmiana terminu",
+    "Inne"
+  ],
+  "contact": [
+    "Odebrano",
+    "Nie odebrano",
+    "Zajęte",
+    "Poczta głosowa",
+    "Błędny numer"
+  ],
+  "result": [
+    "Umówiono wizytę",
+    "Odmowa klienta",
+    "Odmowa biura",
+    "Do ponownego kontaktu",
+    "Załatwiono bez wizyty",
+    "Polecono kogoś innego",
+    "Brak kontaktu",
+    "Inne"
+  ],
+  "reason": [
+    "Za wysoka cena",
+    "Nieodpowiedni termin",
+    "Wybrano inny serwis",
+    "Serwis już wykonany",
+    "Nie teraz / brak potrzeby",
+    "Brak urządzenia / wymiana",
+    "Poza rejonem",
+    "Nieobsługiwane urządzenie",
+    "Brak możliwości / terminów",
+    "Inny powód",
+    "Brak podanego powodu"
+  ],
+  "callbackStatus": [
+    "Oczekuje",
+    "Wykonano",
+    "Anulowano"
+  ],
+  "period": [
+    "Miesiąc",
+    "Rok",
+    "Własny zakres"
+  ]
+}
